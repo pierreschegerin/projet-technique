@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
    */
   function afficherDetail(annonce) {
     // Mise à jour du titre de l'onglet du navigateur
-    document.title = `${annonce.titre} - Le Bon Coin (Prototype)`;
+    document.title = `${annonce.titre} - La bonne affaire`;
 
     const photos = (annonce.photos && annonce.photos.length > 0) ? annonce.photos : [];
     const photoPrincipale = photos.length > 0 ? API.getImageUrl(photos[0]) : 'assets/placeholder.svg';
