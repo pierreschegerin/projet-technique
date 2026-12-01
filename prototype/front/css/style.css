@@ -10,8 +10,9 @@
  */
 
 :root {
-  --primary: #ea580c;
-  --primary-hover: #c2410c;
+  /* Remplace #ea580c (orange) par #16a34a (vert) ou #2563eb (bleu) par exemple */
+  --primary: #16a34a;
+  --primary-hover: #15803d;
   --primary-light: #fff7ed;
   --text-dark: #0f172a;
   --text-muted: #64748b;
