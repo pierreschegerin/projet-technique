@@ -40,5 +40,16 @@ Le but de ce projet est de réaliser un site de petites annonces inspiré du Bon
 ## Accès au site (front end uniquement): 
 https://pierreschegerin.github.io/projet-technique/projet/index.html
 
+Cette version hébergée sur github pages permet de consulter uniquement le front-end du projet (pas de vue des annonces). Pour pouvoir consulter le back-end, il faut cloner le projet sur votre environnement personnel comme expliqué dans la partie suivante
 
 ## Infos nécessaires pour utiliser la partie Back-End : 
+
+- étape 1 : clonage du projet dans votre environnement personnel : 
+
+```git clone https://github.com/pierreschegerin/projet-technique``` 
+
+puis 
+```cd projet-technique``` 
+
+- étape 2 : effectuer cette commande pour lancer le serveur API : 
+```cd back && npm start```
