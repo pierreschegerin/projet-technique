@@ -1,60 +1,112 @@
 [
   {
-    "id": "1",
-    "titre": "Vélo de course vintage Peugeot",
-    "description": "Superbe vélo de course Peugeot des années 80 en excellent état de conservation. Cadre en acier Reynolds, 10 vitesses, freins révisés et câblerie neuve. Guidoline en cuir marron neuve. Pneus Michelin neufs. Idéal pour les trajets vélotaf en ville ou les sorties cyclo le week-end.",
-    "prix": 150,
+    "id": "1733050100001",
+    "titre": "Vélo de ville Peugeot Vintage - Très bon état",
+    "prix": 140,
+    "description": "Vends vélo de ville Peugeot ancien révisé récemment.\nPneus neufs, freins réglés, porte-bagages arrière inclus. Idéal pour les trajets quotidiens en ville.\nRemise en main propre uniquement.",
     "photos": [
-      "/uploads/velo-1.svg",
-      "/uploads/velo-2.svg"
+      "/uploads/velo-peugeot.jpg"
     ],
-    "dateCreation": "2026-11-20T10:00:00.000Z"
+    "dateCreation": "2026-12-01T11:20:00.000Z"
   },
   {
-    "id": "2",
-    "titre": "Guitare acoustique folk Yamaha F310",
-    "description": "Guitare acoustique folk Yamaha F310 finition naturelle. Très bon état, parfaite pour débutants ou musiciens confirmés recherchant une guitare de voyage fiable. Sonorités chaudes et équilibrées. Jeu de cordes d'Addario neuf. Vendue avec sa housse de transport molletonnée et son accordeur électronique.",
+    "id": "1733050200002",
+    "titre": "Calculatrice graphique TI-83 Premium CE",
+    "prix": 45,
+    "description": "Calculatrice Texas Instruments TI-83 Premium CE avec mode examen, câble de chargement USB et couvercle de protection.\nParfait état de fonctionnement, servie pendant deux ans.",
+    "photos": [
+      "/uploads/calculatrice-ti.jpg"
+    ],
+    "dateCreation": "2026-11-30T18:05:00.000Z"
+  },
+  {
+    "id": "1733050300003",
+    "titre": "Casque audio Bluetooth Sony WH-1000XM4",
+    "prix": 165,
+    "description": "Casque sans fil à réduction de bruit active couleur noir.\nVendu avec sa housse de transport rigide, le câble jack et l'adaptateur avion. Batterie en excellent état.",
+    "photos": [
+      "/uploads/casque-sony.jpg"
+    ],
+    "dateCreation": "2026-11-29T14:45:00.000Z"
+  },
+  {
+    "id": "1733050400004",
+    "titre": "Bureau en bois massif et pieds métal noir (120x60 cm)",
+    "prix": 60,
+    "description": "Bureau sobre et robuste, plateau en chêne clair de 120 cm de large sur 60 cm de profondeur.\nQuelques légères traces d'usure normales sur le plateau. Démontable facilement pour le transport.",
+    "photos": [
+      "/uploads/bureau-bois.jpg"
+    ],
+    "dateCreation": "2026-11-28T09:30:00.000Z"
+  },
+  {
+    "id": "1733050500005",
+    "titre": "Machine à café expresso Delonghi Dedica",
+    "prix": 95,
+    "description": "Machine expresso compacte en inox avec buse vapeur pour cappuccino.\nFournie avec porte-filtre, deux filtres (1 et 2 tasses) et tasseur. Détartrée avant la vente.",
+    "photos": [
+      "/uploads/machine-cafe.jpg"
+    ],
+    "dateCreation": "2026-11-27T16:15:00.000Z"
+  },
+  {
+    "id": "1733050600006",
+    "titre": "Guitare acoustique folk Yamaha F310 + housse",
     "prix": 85,
+    "description": "Guitare folk idéale pour débuter ou progresser. Cordes changées il y a un mois.\nVendue avec une housse rembourrée, une sangle et quelques médiators.",
     "photos": [
-      "/uploads/guitare-1.svg"
+      "/uploads/guitare-yamaha.jpg"
     ],
-    "dateCreation": "2026-11-21T14:30:00.000Z"
+    "dateCreation": "2026-11-26T13:10:00.000Z"
   },
   {
-    "id": "3",
-    "titre": "Console Nintendo Switch + 2 jeux",
-    "description": "Nintendo Switch modèle standard avec Joy-Cons bleu néon et rouge néon en excellent état esthétique et de fonctionnement (aucun problème de drift). Écran sous protection en verre trempé depuis l'achat. Livrée complète dans sa boîte d'origine avec le dock TV, chargeur officiel, support manette Joy-Con et 2 jeux en version cartouche : Zelda Breath of the Wild et Mario Kart 8 Deluxe.",
-    "prix": 210,
+    "id": "1733050700007",
+    "titre": "Écran PC Dell 24 pouces Full HD IPS",
+    "prix": 75,
+    "description": "Moniteur 24 pouces (1920x1080) avec pied réglable en hauteur et inclinaison.\nConnectique HDMI et DisplayPort. Aucun pixel mort, câble d'alimentation et câble HDMI fournis.",
     "photos": [
-      "/uploads/switch-1.svg",
-      "/uploads/switch-2.svg"
+      "/uploads/ecran-dell.jpg"
     ],
-    "dateCreation": "2026-11-22T09:15:00.000Z"
+    "dateCreation": "2026-11-25T17:40:00.000Z"
   },
   {
-    "id": "1795355588263",
-    "titre": "Test",
-    "description": "ceci est un test",
-    "prix": 44,
+    "id": "1733050800008",
+    "titre": "Sac à dos randonnée Quechua MH500 30L",
+    "prix": 30,
+    "description": "Sac à dos de randonnée à la journée 30 litres avec dos ventilé et housse de pluie intégrée.\nUtilisé seulement 3 fois, aucune déchirure ni trace d'usure.",
     "photos": [
-      "/uploads/1795355588256-tile_map_aquatique-16.jpg"
+      "/uploads/sac-randonnee.jpg"
     ],
-    "dateCreation": "2026-11-22T13:53:08.263Z"
+    "dateCreation": "2026-11-24T10:15:00.000Z"
   },
   {
-    "id": "1795609940512",
-    "titre": "ertgerdfd",
-    "description": "fscd",
-    "prix": 22,
-    "photos": [],
-    "dateCreation": "2026-11-25T12:32:20.512Z"
+    "id": "1733050900009",
+    "titre": "Lampe de bureau articulée style architecte",
+    "prix": 18,
+    "description": "Lampe en métal noir mat avec bras articulé et pince de fixation pour bureau ou étagère.\nVendue avec ampoule LED lumière chaude incluse.",
+    "photos": [
+      "/uploads/lampe-bureau.jpg"
+    ],
+    "dateCreation": "2026-11-23T19:00:00.000Z"
   },
   {
-    "id": "1796115543840",
-    "titre": "nicolas barthlemy",
-    "description": "très bon produit",
-    "prix": 3333,
-    "photos": [],
-    "dateCreation": "2026-12-01T08:59:03.840Z"
+    "id": "1733051000010",
+    "titre": "Lot de 4 chaises scandinaves blanches pieds bois",
+    "prix": 80,
+    "description": "Ensemble de 4 chaises style scandinave avec assise en polypropylène blanc et pieds en hêtre.\nTrès stables et faciles d'entretien. Vente uniquement en lot.",
+    "photos": [
+      "/uploads/chaises-scandinaves.jpg"
+    ],
+    "dateCreation": "2026-11-22T15:25:00.000Z"
+  },
+  {
+    "id": "1733051100011",
+    "titre": "Clavier mécanique sans fil Keychron K2",
+    "prix": 65,
+    "description": "Clavier compact 75% rétroéclairé avec switchs marron (tactiles) et disposition AZERTY.\nCompatible Windows et macOS, vendu dans sa boîte d'origine avec câble USB-C.",
+    "photos": [
+      "/uploads/clavier-mecanique.jpg"
+    ],
+    "dateCreation": "2026-11-21T12:50:00.000Z"
   }
 ]
