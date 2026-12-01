@@ -18,6 +18,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const submitBtn = document.getElementById('submitBtn');
   const errorAlert = document.getElementById('errorAlert');
   const successAlert = document.getElementById('successAlert');
+  const formWrapper = form.closest('.form-wrapper');
+
+  API.verifierDisponibilite().catch((error) => {
+    if (error instanceof ServeurIndisponible) afficherAideServeur(formWrapper);
+  });
 
   // Stocke les URLs temporaires créées pour la prévisualisation (à libérer en mémoire)
   let activePreviewUrls = [];
@@ -114,7 +119,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1000);
 
     } catch (error) {
-      afficherAlerteErreur(error.message || "Une erreur est survenue lors de la publication de l'annonce.");
+      if (error instanceof ServeurIndisponible) {
+        afficherAideServeur(formWrapper).focus();
+      } else {
+        afficherAlerteErreur(error.message || "Une erreur est survenue lors de la publication de l'annonce.");
+      }
       // Réactivation du bouton
       submitBtn.disabled = false;
       submitBtn.textContent = texteBoutonInitial;

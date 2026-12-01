@@ -51,5 +51,7 @@ Cette version hébergée sur github pages permet de consulter uniquement le fron
 puis 
 ```cd projet-technique``` 
 
-- étape 2 : effectuer cette commande pour lancer le serveur API : 
+- étape 2 : effectuer cette commande pour lancer le serveur local : 
 ```cd back && npm start```
+
+- étape 3 : ouvrir http://localhost:3000

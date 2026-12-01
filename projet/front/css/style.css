@@ -540,6 +540,40 @@ textarea.form-control {
   color: #166534;
 }
 
+.server-help {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  padding: clamp(16px, 3vw, 24px);
+  scroll-margin-top: 85px;
+  color: var(--text-dark);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--border-radius);
+}
+
+.server-help h2 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.server-help p + p {
+  margin-top: 8px;
+}
+
+.server-help pre {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-page);
+}
+
+.server-help a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
 .empty-state {
   text-align: center;
   padding: 60px 20px;
