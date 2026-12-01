@@ -48,5 +48,13 @@
     "prix": 22,
     "photos": [],
     "dateCreation": "2026-11-25T12:32:20.512Z"
+  },
+  {
+    "id": "1796115543840",
+    "titre": "nicolas barthlemy",
+    "description": "très bon produit",
+    "prix": 3333,
+    "photos": [],
+    "dateCreation": "2026-12-01T08:59:03.840Z"
   }
 ]
