@@ -1,4 +1,15 @@
 # Projet Technique 
+
+```ssh-keygen -t ed25519 -C "ton_email@exemple.com"```
+
+```cat ~/.ssh/id_ed25519.pub```
+
+ajouter la clé ssh dans la liste de clé ssh sur github
+
+```git remote set-url origin git@github.com:pierreschegerin/projet-technique.git```
+
+
+
 Créez un dossier sur votre pc pour stocker le projet.
 
 Dans un terminal, ajoutez vos identifiants avec : 
