@@ -3,17 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bon Coin - Petites annonces (Prototype)</title>
+  <title>Bon coin - Petites annonces</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <!-- En-tête du site -->
   <header class="header">
     <div class="header-container">
       <a href="index.html" class="logo-link">
         <span>Bon coin</span>
-        <span class="logo-badge">Prototype</span>
       </a>
 
       <div class="header-actions">
@@ -24,27 +22,36 @@
     </div>
   </header>
 
-  <!-- Contenu principal -->
   <main class="main-content">
     <div class="page-header">
       <div>
         <h1 class="page-title">Toutes les annonces</h1>
         <p class="page-subtitle" id="annoncesCount">Chargement...</p>
       </div>
+
+      <div class="filters-bar">
+        <input 
+          type="search" 
+          id="searchInput" 
+          class="form-control search-input" 
+          placeholder="Rechercher un article..." 
+          aria-label="Rechercher une annonce"
+        />
+        <select id="sortSelect" class="form-control sort-select" aria-label="Trier les annonces">
+          <option value="recent">Plus récentes</option>
+          <option value="prix-asc">Prix croissant</option>
+          <option value="prix-desc">Prix décroissant</option>
+        </select>
+      </div>
     </div>
 
-    <!-- Conteneur dynamique où la liste des annonces sera injectée par js/liste.js -->
-    <div id="annoncesContainer">
-      <!-- Le contenu est généré dynamiquement en JavaScript -->
-    </div>
+    <div id="annoncesContainer"></div>
   </main>
 
-  <!-- Pied de page -->
   <footer class="footer">
-    <p>Prototype technique minimaliste &bull; Référence pour équipe étudiante &bull; Node.js Express & Vanilla JS</p>
+    <p>&copy; 2026 Bon coin &bull; Plateforme de petites annonces entre particuliers</p>
   </footer>
 
-  <!-- Scripts JavaScript (séparation modulaire des responsabilités) -->
   <script src="js/api.js"></script>
   <script src="js/liste.js"></script>
 </body>

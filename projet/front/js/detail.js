@@ -1,23 +1,8 @@
-/**
- * ==============================================================================
- * LOGIQUE DE LA PAGE DÉTAIL D'UNE ANNONCE (annonce.html)
- * ==============================================================================
- * 
- * Ce script :
- * 1. Récupère l'ID de l'annonce passé dans l'URL (ex: annonce.html?id=123).
- * 2. Interroge l'API via `API.getAnnonceById(id)`.
- * 3. Affiche les détails complets (titre, prix, description, date).
- * 4. Met en place la galerie interactive avec changement de photo au clic.
- */
-
 document.addEventListener('DOMContentLoaded', async () => {
   const container = document.getElementById('detailContainer');
-
-  // Récupération de l'identifiant dans les paramètres de recherche de l'URL (?id=...)
   const params = new URLSearchParams(window.location.search);
   const annonceId = params.get('id');
 
-  // Si aucun identifiant n'est présent dans l'URL
   if (!annonceId) {
     afficherErreur("Aucun identifiant d'annonce n'a été spécifié dans l'URL.");
     return;
@@ -30,12 +15,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     afficherErreur(error.message);
   }
 
-  /**
-   * Construit et affiche le contenu complet de l'annonce dans la page.
-   */
   function afficherDetail(annonce) {
-    // Mise à jour du titre de l'onglet du navigateur
-    document.title = `${annonce.titre} - La bonne affaire`;
+    document.title = `${annonce.titre} - Bon coin`;
 
     const photos = (annonce.photos && annonce.photos.length > 0) ? annonce.photos : [];
     const photoPrincipale = photos.length > 0 ? API.getImageUrl(photos[0]) : 'assets/placeholder.svg';
@@ -48,9 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
 
       <div class="detail-layout">
-        <!-- Colonne gauche : Photos et Description complète -->
         <div class="detail-main">
-          <!-- Galerie photos -->
           <div class="gallery-container">
             <div class="gallery-main-image-wrap">
               <img 
@@ -62,7 +41,6 @@ document.addEventListener('DOMContentLoaded', async () => {
               />
             </div>
 
-            <!-- Miniatures cliquables s'il y a plus d'une photo -->
             ${photos.length > 1 ? `
               <div class="gallery-thumbs" id="thumbsContainer">
                 ${photos.map((p, index) => `
@@ -77,12 +55,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             ` : ''}
           </div>
 
-          <!-- Section Description -->
           <h2 class="detail-section-title">Description</h2>
           <div class="detail-description">${escapeHtml(annonce.description)}</div>
         </div>
 
-        <!-- Colonne droite : Encart Titre, Prix et Informations -->
         <aside class="detail-sidebar">
           <div class="detail-summary-card">
             <h1 class="detail-ad-title">${escapeHtml(annonce.titre)}</h1>
@@ -94,8 +70,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             </ul>
 
             <div class="detail-notice-box">
-              <strong>💡 Information prototype :</strong><br/>
-              Conformément au périmètre strict du projet d'apprentissage, la messagerie et le paiement ne sont pas implémentés.
+              <strong>Remise en main propre :</strong><br/>
+              Pensez à vérifier l'état de l'article lors de la rencontre avec le vendeur.
             </div>
 
             <div style="margin-top: 18px;">
@@ -108,26 +84,30 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
     `;
 
-    // Activation du changement de photo principale lors d'un clic sur une miniature
+    // Changement de photo au clic sur une miniature ou avec les flèches gauche/droite
     if (photos.length > 1) {
-      const thumbs = container.querySelectorAll('.gallery-thumb');
+      const thumbs = Array.from(container.querySelectorAll('.gallery-thumb'));
       const mainImage = document.getElementById('mainImage');
+      let currentIndex = 0;
 
-      thumbs.forEach(thumb => {
-        thumb.addEventListener('click', () => {
-          // Mise à jour de la grande image
-          mainImage.src = thumb.getAttribute('data-full-src');
-          // Mise à jour visuelle de la miniature active
-          thumbs.forEach(t => t.classList.remove('active'));
-          thumb.classList.add('active');
-        });
+      const changerPhoto = (index) => {
+        currentIndex = (index + thumbs.length) % thumbs.length;
+        mainImage.src = thumbs[currentIndex].getAttribute('data-full-src');
+        thumbs.forEach(t => t.classList.remove('active'));
+        thumbs[currentIndex].classList.add('active');
+      };
+
+      thumbs.forEach((thumb, idx) => {
+        thumb.addEventListener('click', () => changerPhoto(idx));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') changerPhoto(currentIndex + 1);
+        if (e.key === 'ArrowLeft') changerPhoto(currentIndex - 1);
       });
     }
   }
 
-  /**
-   * Affiche un message d'erreur convivial en cas d'annonce introuvable.
-   */
   function afficherErreur(message) {
     container.innerHTML = `
       <div class="nav-back">
@@ -142,9 +122,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     `;
   }
 
-  /**
-   * Sécurisation simple contre les injections XSS
-   */
   function escapeHtml(texte) {
     if (!texte) return '';
     return String(texte)
