@@ -17,26 +17,53 @@
 // (Si vous lancez le serveur sur un autre port, modifiez simplement cette ligne)
 const API_BASE_URL = 'http://localhost:3000';
 
+class ServeurIndisponible extends Error {}
+
+async function requeteAPI(chemin = '', options) {
+  try {
+    return await fetch(`${API_BASE_URL}/api/annonces${chemin}`, options);
+  } catch {
+    throw new ServeurIndisponible('Impossible de joindre le serveur local.');
+  }
+}
+
+function afficherAideServeur(conteneur) {
+  const encartExistant = conteneur.querySelector('.server-help');
+  if (encartExistant) return encartExistant;
+
+  const encart = document.createElement('section');
+  encart.className = 'server-help';
+  encart.tabIndex = -1;
+  encart.setAttribute('aria-labelledby', 'server-help-title');
+  encart.innerHTML = `
+    <h2 id="server-help-title">Démarrer le serveur local</h2>
+    <p>Ouvrez un terminal dans le dossier <code>projet/back/</code>, puis lancez cette commande.</p>
+    <pre><code>npm start</code></pre>
+    <p>Si les dépendances manquent, exécutez d’abord <code>npm ci</code> dans ce même dossier.</p>
+    <p>Une fois le serveur démarré, ouvrez <a href="${API_BASE_URL}">${API_BASE_URL}</a>.</p>
+  `;
+  conteneur.prepend(encart);
+  return encart;
+}
+
 const API = {
+  verifierDisponibilite() {
+    return requeteAPI('', { method: 'HEAD', cache: 'no-store' });
+  },
+
   /**
    * 1. RÉCUPÉRER TOUTES LES ANNONCES
    * Envoie une requête HTTP GET vers /api/annonces.
    * Retourne un tableau d'objets annonce.
    */
   async getAnnonces() {
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/annonces`);
+    const response = await requeteAPI();
 
-      if (!response.ok) {
-        throw new Error(`Erreur serveur (${response.status}) : Impossible de récupérer les annonces.`);
-      }
-
-      const annonces = await response.json();
-      return annonces;
-    } catch (error) {
-      console.error("Erreur dans API.getAnnonces :", error);
-      throw error;
+    if (!response.ok) {
+      throw new Error(`Erreur serveur (${response.status}) : Impossible de récupérer les annonces.`);
     }
+
+    return response.json();
   },
 
   /**
@@ -45,23 +72,17 @@ const API = {
    * Retourne l'objet annonce correspondant.
    */
   async getAnnonceById(id) {
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/annonces/${encodeURIComponent(id)}`);
+    const response = await requeteAPI(`/${encodeURIComponent(id)}`);
 
-      if (response.status === 404) {
-        throw new Error("Cette annonce n'existe pas ou a été supprimée.");
-      }
-
-      if (!response.ok) {
-        throw new Error(`Erreur serveur (${response.status}) : Impossible de charger l'annonce.`);
-      }
-
-      const annonce = await response.json();
-      return annonce;
-    } catch (error) {
-      console.error(`Erreur dans API.getAnnonceById(${id}) :`, error);
-      throw error;
+    if (response.status === 404) {
+      throw new Error("Cette annonce n'existe pas ou a été supprimée.");
     }
+
+    if (!response.ok) {
+      throw new Error(`Erreur serveur (${response.status}) : Impossible de charger l'annonce.`);
+    }
+
+    return response.json();
   },
 
   /**
@@ -78,24 +99,19 @@ const API = {
    * en ajoutant la frontière ("boundary") requise pour le multipart/form-data.
    */
   async createAnnonce(formData) {
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/annonces`, {
-        method: 'POST',
-        body: formData
-        // Ne pas mettre 'Content-Type': 'multipart/form-data', le navigateur le fait lui-même !
-      });
+    const response = await requeteAPI('', {
+      method: 'POST',
+      body: formData
+      // Le navigateur calcule le Content-Type du formulaire multipart.
+    });
 
-      const data = await response.json();
+    const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.error || `Erreur serveur (${response.status}) lors de la création.`);
-      }
-
-      return data;
-    } catch (error) {
-      console.error("Erreur dans API.createAnnonce :", error);
-      throw error;
+    if (!response.ok) {
+      throw new Error(data.error || `Erreur serveur (${response.status}) lors de la création.`);
     }
+
+    return data;
   },
 
   /**

@@ -3,15 +3,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(window.location.search);
   const annonceId = params.get('id');
 
-  if (!annonceId) {
-    afficherErreur("Aucun identifiant d'annonce n'a été spécifié dans l'URL.");
-    return;
-  }
-
   try {
+    if (!annonceId) {
+      await API.verifierDisponibilite();
+      afficherErreur("Aucun identifiant d'annonce n'a été spécifié dans l'URL.");
+      return;
+    }
+
     const annonce = await API.getAnnonceById(annonceId);
     afficherDetail(annonce);
   } catch (error) {
+    if (error instanceof ServeurIndisponible) {
+      container.replaceChildren();
+      afficherAideServeur(container);
+      return;
+    }
+
     afficherErreur(error.message);
   }
 

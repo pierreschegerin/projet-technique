@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const sortSelect = document.getElementById('sortSelect');
 
   // Stocke les annonces en mémoire pour filtrer et trier instantanément côté client
-  let toutesLesAnnonces = [];
+  let toutesLesAnnonces = null;
 
   async function chargerAnnonces() {
     container.innerHTML = `<div class="loading-indicator">Chargement des annonces...</div>`;
@@ -14,10 +14,16 @@ document.addEventListener('DOMContentLoaded', () => {
       toutesLesAnnonces = await API.getAnnonces();
       appliquerFiltresEtAfficher();
     } catch (error) {
+      countBadge.textContent = '';
+      if (error instanceof ServeurIndisponible) {
+        container.replaceChildren();
+        afficherAideServeur(container);
+        return;
+      }
+
       container.innerHTML = `
         <div class="alert alert-error visible">
-          <strong>Impossible de contacter le serveur.</strong><br/>
-          Vérifiez que le back-end est bien démarré.<br/>
+          <strong>Impossible de charger les annonces.</strong><br/>
           <small style="color: #64748b;">Détail : ${escapeHtml(error.message)}</small>
         </div>
       `;
@@ -25,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function appliquerFiltresEtAfficher() {
+    if (toutesLesAnnonces === null) return;
     const recherche = searchInput ? searchInput.value.trim().toLowerCase() : '';
     const critereTri = sortSelect ? sortSelect.value : 'recent';
 
