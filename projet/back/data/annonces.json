@@ -108,46 +108,5 @@
       "/uploads/clavier-mecanique.jpg"
     ],
     "dateCreation": "2026-11-21T12:50:00.000Z"
-  },
-  {
-    "id": "1796210144464",
-    "titre": "Norme ISO 9001",
-    "description": "La norme ISO 9001 est la référence internationale pour mettre en place un système de management de la qualité (SMQ) visant à satisfaire les clients et améliorer en continu les performances d'une organisation.",
-    "prix": 9001,
-    "photos": [
-      "/uploads/1796210144462-images.png"
-    ],
-    "dateCreation": "2026-12-02T11:15:44.464Z"
-  },
-  {
-    "id": "1796210353984",
-    "titre": "Softshell",
-    "description": "Softshell de la junior entreprise NSIGMA",
-    "prix": 100,
-    "photos": [
-      "/uploads/1796210353973-Capture_d___e__cran_2026-12-02_a___12_19_02.png"
-    ],
-    "dateCreation": "2026-12-02T11:19:13.984Z"
-  },
-  {
-    "id": "1796210681877",
-    "titre": "RStudio",
-    "description": "RStudio est un environnement de développement intégré (IDE) open source conçu principalement pour le langage R, dédié à l'analyse statistique, à la science des données et à la visualisation. Il est développé par Posit Software (anciennement RStudio, Inc.) et prend également en charge Python, SQL, Quarto et R Markdown.",
-    "prix": 0,
-    "photos": [
-      "/uploads/1796210681864-rstudio__1_.png",
-      "/uploads/1796210681866-Rstudio.png"
-    ],
-    "dateCreation": "2026-12-02T11:24:41.877Z"
-  },
-  {
-    "id": "1796210820344",
-    "titre": "La L30",
-    "description": "La L30 (ou Label 30) désigne le classement annuel des 30 meilleures Junior-Entreprises de France, établi par la Confédération Nationale des Junior-Entreprises (CNJE)",
-    "prix": 35873,
-    "photos": [
-      "/uploads/1796210820342-images.jpeg"
-    ],
-    "dateCreation": "2026-12-02T11:27:00.344Z"
   }
 ]
