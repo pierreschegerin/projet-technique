@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function afficherDetail(annonce) {
-    document.title = `${annonce.titre} - Bon coin`;
+    document.title = `${annonce.titre} - LA BONNE AFFAIRE`;
 
     const photos = (annonce.photos && annonce.photos.length > 0) ? annonce.photos : [];
     const photoPrincipale = photos.length > 0 ? API.getImageUrl(photos[0]) : 'assets/placeholder.svg';
