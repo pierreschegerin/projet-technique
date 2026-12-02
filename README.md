@@ -1,5 +1,4 @@
 # Projet Technique 
-GAUTIERtest
 
 ```ssh-keygen -t ed25519 -C "ton_email@exemple.com"```
 
